@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SSJ</title>
+  <title>I Love You</title>
   <style>
     :html, body { height: 100%; }
     body { margin: 0; overflow: hidden; background: #000; }
@@ -43,7 +43,7 @@
     const points = [];
     const random = (a, b) => a + Math.random() * (b - a);
 
-    // 圣诞树粒子：绿色树身，彩色灯点
+    // 圣诞树粒子：深绿色树身，彩色灯点
     const lightColors = ['#ff4d6d', '#ffd93d', '#4dd0ff', '#c77dff', '#ffffff', '#ff9f43'];
     for (let i = 0; i < 18000; i++) {
       const h = Math.pow(Math.random(), i < 12600 ? 1.6 : 1.9);
@@ -53,7 +53,7 @@
       if (i >= 12600) r *= Math.sqrt(Math.random());
       const t = i < 12600 ? h * 9 * Math.PI * 2 + random(-0.22, 0.22) : random(0, Math.PI * 2);
       const isLight = i % 12 === 0;
-      const greenShade = ['#18b957', '#22c55e', '#34d399', '#16a34a'][i % 4];
+      const greenShade = ['#087a3b', '#0b8f44', '#149a4a', '#06752f'][i % 4];
       points.push({
         x: Math.cos(t) * r,
         y,
@@ -77,14 +77,14 @@
       points.push({ x: random(-18, 18), y: random(3, 18), z: random(-18, 18), c: '#d9e3ff', s: random(0.4, 1.2) });
     }
 
-    // 树顶爱心
+    // 树顶红色爱心
     let heartCount = 0;
     while (heartCount < 800) {
       const x = random(-1.3, 1.3);
       const y = random(-1.4, 1.4);
       const f = Math.pow(x*x + y*y - 1, 3) - x*x * y*y*y;
       if (f <= 0) {
-        points.push({ x: x * 0.72, y: 12.05 + (y + 1) * 0.45, z: random(-0.18, 0.18), c: '#ff84b7', s: random(0.8, 2.2) });
+        points.push({ x: x * 0.72, y: 12.05 + (y + 1) * 0.45, z: random(-0.18, 0.18), c: '#ff1f3d', s: random(0.8, 2.2) });
         heartCount++;
       }
     }
@@ -125,7 +125,7 @@
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       ctx.font = `45px Georgia, serif`;
-      ctx.fillText('SSJ', 40, height / 3);
+      ctx.fillText('I Love You', 40, height / 3);
 
       if (!reducedMotion) angle += 0.0045;
       requestAnimationFrame(draw);
